@@ -118,7 +118,7 @@ export default function binaryMatrix(
     turnTime: null | number;
     turnLimit: number;
     ord: 'playerIndex' | 'ramdom';
-    breakStyle: 'cardgame' | 'ingame';
+    ruleStyle: 'cardgame' | 'ingame';
     discardOnInactive: boolean;
     markInactiveTurns: number;
     kickOnInactive: boolean;
@@ -527,7 +527,7 @@ export default function binaryMatrix(
     turnTime: 5000,
     turnLimit: 110,
     ord: 'playerIndex',
-    breakStyle: 'cardgame',
+    ruleStyle: 'cardgame',
     discardOnInactive: true,
     markInactiveTurns: 2,
     kickOnInactive: false,
@@ -1526,7 +1526,7 @@ export default function binaryMatrix(
         const damage =
       breaks.length !== 0
         ? // if > present, calculate > damage
-          game.settings.breakStyle === 'cardgame'
+          game.settings.ruleStyle === 'cardgame'
           ? Math.max(pow.attacker, stacks.defender.cards.length)
           : pow.attacker
         : // else damage = pow as - pow ds + 1
